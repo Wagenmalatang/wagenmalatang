@@ -1,0 +1,40 @@
+<section class="section campaign-section" aria-labelledby="campaign-heading">
+  <h2 id="campaign-heading" class="section-title">{% if page.lang == 'ja' %}オープン情報・キャンペーン{% else %}Opening News &amp; Offers{% endif %}</h2>
+  {% assign opening = site.data.opening_post %}
+  {% if opening.start_date and opening.end_date %}
+  <div hidden data-campaign-start="{{ opening.start_date }}T00:00:00+09:00" data-campaign-end="{{ opening.end_date }}T23:59:59.999+09:00">
+    <h3><span translate="no" class="notranslate">WAGEN 和元麻辣湯 瓦屋町店</span> · SOFT OPENING</h3>
+    <p><time datetime="{{ opening.start_date }}">{{ opening.start_date }}</time> – <time datetime="{{ opening.end_date }}">{{ opening.end_date }}</time> (JST)</p>
+    <p>{% if page.lang == 'ja' %}好きな具材を選んで、自分好みの一杯に。現在の特典はこちら。{% else %}Choose your ingredients and create your own bowl. Here is the offer currently available.{% endif %}</p>
+  </div>
+  {% endif %}
+  <div class="campaign-list">
+    {% for campaign in site.data.campaigns %}
+    <article class="campaign-card" hidden data-campaign-start="{{ campaign.start_date }}T00:00:00+09:00" data-campaign-end="{{ campaign.end_date }}T23:59:59.999+09:00">
+      <h3>{% if page.lang == 'ja' %}{{ campaign.title_ja | escape }}{% else %}{{ campaign.title_en | escape }}{% endif %}</h3>
+      <p><time datetime="{{ campaign.start_date }}">{{ campaign.start_date }}</time> – <time datetime="{{ campaign.end_date }}">{{ campaign.end_date }}</time> (JST)</p>
+      <p>{% if page.lang == 'ja' %}{{ campaign.conditions_ja | escape | newline_to_br }}{% else %}{{ campaign.conditions_en | escape | newline_to_br }}{% endif %}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% if opening.start_date and opening.end_date %}
+  <div class="campaign-terms" hidden data-campaign-start="{{ opening.start_date }}T00:00:00+09:00" data-campaign-end="{{ opening.end_date }}T23:59:59.999+09:00">
+    <h3>{% if page.lang == 'ja' %}参加方法{% else %}How to take part{% endif %}</h3>
+    {% if page.lang == 'ja' %}{% assign participation = opening.participation_ja %}{% assign terms = opening.terms_ja %}{% else %}{% assign participation = opening.participation_en %}{% assign terms = opening.terms_en %}{% endif %}
+    <ol>{% for step in participation %}<li>{{ step | escape }}</li>{% endfor %}</ol>
+    <h3>{% if page.lang == 'ja' %}ご利用条件{% else %}Offer conditions{% endif %}</h3>
+    <ul>{% for term in terms %}<li>{{ term | escape }}</li>{% endfor %}</ul>
+    <p>{% if page.lang == 'ja' %}対象店舗：瓦屋町店（大阪市中央区瓦屋町3-8-8）。写真は盛り付け例です。{% else %}Available at the Kawarayamachi store, 3-8-8 Kawarayamachi, Chuo Ward, Osaka. Photos show serving suggestions.{% endif %}</p>
+  </div>
+  {% endif %}
+  {% if site.data.opening_post.url %}
+  <div class="campaign-post">
+    <p>{% if page.lang == 'ja' %}キャンペーンの投稿をご覧いただけます。開催期間・対象条件は投稿内でご確認ください。{% else %}Read the original campaign post for its dates and eligibility conditions.{% endif %}</p>
+    <a class="btn btn-primary" href="{{ site.data.opening_post.url | escape }}" target="_blank" rel="noopener noreferrer">{% if page.lang == 'ja' %}Instagramの投稿を見る{% else %}Read the Instagram post{% endif %}</a>
+  </div>
+  {% endif %}
+  <p>{% if page.lang == 'ja' %}最新のお知らせは公式Instagramでご確認ください。{% else %}See our official Instagram for the latest store announcements.{% endif %}</p>
+  <a href="https://www.instagram.com/wagen_malatang/" target="_blank" rel="noopener noreferrer">Instagram · @wagen_malatang</a>
+  {% include line-contact.html %}
+</section>
+<script src="{{ '/assets/js/campaigns.js' | relative_url }}" defer></script>

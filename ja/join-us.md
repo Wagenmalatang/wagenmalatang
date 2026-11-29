@@ -7,7 +7,7 @@ lang_switch_url: /join-us/
 eyebrow: 採用
 subtitle: >-
   WaGenマーラータンは成長中です。フレンドリーで働き者の仲間を随時募集しています。
-banner_mascot: /assets/img/mascot/mascot-run.png
+banner_mascot: /assets/menu-20261129/running.svg
 ---
 
 <h2 class="section-title" style="text-align:left;">募集職種</h2>

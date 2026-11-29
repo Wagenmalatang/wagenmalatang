@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+  {% include head.html %}
+  <body class="image-viewer">
+    <header class="image-viewer-toolbar">
+      <a href="{{ page.return_url | relative_url }}">{% if page.lang == 'ja' %}← メニューへ{% else %}← Back to menu{% endif %}</a>
+      <h1>{{ page.title }}</h1>
+      <div class="image-viewer-controls" hidden>
+        <button type="button" data-zoom="out" aria-label="{% if page.lang == 'ja' %}縮小{% else %}Zoom out{% endif %}">−</button>
+        <output aria-live="polite">100%</output>
+        <button type="button" data-zoom="in" aria-label="{% if page.lang == 'ja' %}拡大{% else %}Zoom in{% endif %}">＋</button>
+        <button type="button" data-zoom="fit">{% if page.lang == 'ja' %}画面に合わせる{% else %}Fit screen{% endif %}</button>
+      </div>
+    </header>
+    <p class="image-viewer-hint">{% if page.lang == 'ja' %}指でピンチして拡大できます。拡大後は横にスクロールしてご覧ください。{% else %}Pinch to zoom. Scroll sideways to explore the enlarged image.{% endif %}</p>
+    <main class="image-viewer-canvas" tabindex="0" aria-label="{{ page.title | escape }}">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}">
+    </main>
+    <script src="{{ '/assets/js/menu-image.js' | relative_url }}" defer></script>
+  </body>
+</html>

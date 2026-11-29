@@ -1,0 +1,3 @@
+{%- if site.data.contact.line_url and site.data.contact.line_url != empty -%}
+<a{% if include.button %} class="btn btn-secondary"{% endif %} href="{{ site.data.contact.line_url | escape }}" target="_blank" rel="noopener noreferrer">LINE</a>
+{%- endif -%}

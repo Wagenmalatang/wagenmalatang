@@ -1,0 +1,30 @@
+# Owner-confirmed soft-opening offer. Dates are inclusive, Japan time.
+- start_date: "2026-11-10"
+  end_date: "2026-11-15"
+  title_ja: "第1弾｜22%OFF！"
+  title_en: "Phase 1 | 22% off!"
+  conditions_ja: |-
+    ドリンク・サイドメニューは割引対象外です。
+    さらに、割引後のお会計が1会計につき2,000円以上で、ソフトドリンク1杯と、お好きなサイドメニュー1品をプレゼント。
+  conditions_en: |-
+    Drinks and side dishes are excluded from the discount.
+    Plus, spend ¥2,000 or more per transaction after the discount to receive one complimentary soft drink and one side dish of your choice.
+  post_url: https://www.instagram.com/p/Dfe9r30oPu7/
+- start_date: "2026-11-16"
+  end_date: "2026-11-22"
+  title_ja: "第2弾｜ソフトドリンク1杯＋サイドメニュー1品プレゼント！"
+  title_en: "Phase 2 | A complimentary soft drink and side dish!"
+  conditions_ja: |-
+    ご注文のお客様お一人につき、ソフトドリンク1杯とサイドメニュー1品をプレゼント。
+    ご注文が集中した場合、一部のサイドメニューは提供までお時間をいただくことがあります。お会計時にご案内いたします。
+  conditions_en: |-
+    Each customer who places an order receives one complimentary soft drink and one side dish.
+    During busy periods, some side dishes may take longer to prepare. Our staff will let you know at checkout.
+  post_url: https://www.instagram.com/p/Dfe9r30oPu7/
+- start_date: "2026-11-23"
+  end_date: "2026-11-30"
+  title_ja: "第3弾｜4杯ご注文で、1杯無料！"
+  title_en: "Phase 3 | Order 4 bowls; 1 of them is free!"
+  conditions_ja: "4杯のうち、最も価格の低い1杯が無料になります。"
+  conditions_en: "The lowest-priced bowl among the four ordered is free."
+  post_url: https://www.instagram.com/p/Dfe9r30oPu7/

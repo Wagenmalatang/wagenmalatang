@@ -8,7 +8,7 @@ eyebrow: Careers
 subtitle: >-
   WaGen Malatang is growing, and we're always looking for friendly,
   hard-working people to join our team.
-banner_mascot: /assets/img/mascot/mascot-run.png
+banner_mascot: /assets/menu-20261129/running.svg
 ---
 
 <h2 class="section-title" style="text-align:left;">Open Positions</h2>

@@ -1,0 +1,8 @@
+{% assign destination = include.address | url_encode %}
+<div class="store-actions">
+  <a class="btn btn-primary" href="tel:+817020221618">{% if page.lang == 'ja' %}{% if include.pending %}開店についてお問い合わせ{% else %}電話する{% endif %}{% else %}{% if include.pending %}Opening enquiries{% else %}Call the store{% endif %}{% endif %}</a>
+  <a class="btn btn-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ destination }}" target="_blank" rel="noopener noreferrer">{% if page.lang == 'ja' %}Google マップでルートを見る{% else %}Google Maps directions{% endif %}</a>
+  <a class="btn btn-secondary" href="https://www.instagram.com/wagen_malatang/" target="_blank" rel="noopener noreferrer">Instagram</a>
+  {% include line-contact.html button=true %}
+  <a class="btn btn-secondary" href="https://www.tiktok.com/@wagen_malatang" target="_blank" rel="noopener noreferrer">TikTok · @wagen_malatang</a>
+</div>

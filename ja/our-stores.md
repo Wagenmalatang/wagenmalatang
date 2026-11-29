@@ -11,9 +11,10 @@ subtitle: お近くのWaGenマーラータン店舗をお探しください。
 <div class="store-block">
   <div class="store-grid store-grid-single">
     <div class="store-card">
-      <h3>🇯🇵 大阪 — WAGEN和元麻辣湯 瓦屋町店</h3>
-      <p class="store-meta"><span class="label">住所:</span> 和元麻辣湯、〒542-0066 日本 大阪府大阪市中央区瓦屋町3丁目8-8</p>
+      <h3>🇯🇵 大阪 — <span translate="no" class="notranslate">WAGEN和元麻辣湯 瓦屋町店</span></h3>
+      <p class="store-meta"><span class="label">住所:</span> 〒542-0066 日本 大阪府大阪市中央区瓦屋町3丁目8-8</p>
       <p class="store-meta"><span class="label">営業時間:</span> 毎日 11:30 – 20:30</p>
+      {% include store-actions.html address="大阪市中央区瓦屋町3丁目8-8" pending=false %}
     </div>
   </div>
 
@@ -34,16 +35,16 @@ subtitle: お近くのWaGenマーラータン店舗をお探しください。
 <div class="store-block">
   <div class="store-grid store-grid-single">
     <div class="store-card">
-      <h3>🇯🇵 大阪 — WAGEN和元麻辣湯 十三店</h3>
+      <h3>🇯🇵 大阪 — <span translate="no" class="notranslate">WAGEN和元麻辣湯 十三店</span></h3>
       <p class="store-meta"><strong class="label">内装工事中・開店準備中 — Coming Soon</strong><br>現在はまだ営業しておりません。</p>
       <p class="store-meta"><span class="label">住所:</span> 大阪市淀川区十三元今里二丁目8-4</p>
-      <p class="store-meta"><a href="https://www.google.com/maps?q=大阪市淀川区十三元今里二丁目8-4" target="_blank" rel="noopener noreferrer">Google マップで見る</a></p>
+      {% include store-actions.html address="大阪市淀川区十三元今里2丁目8-4" pending=true %}
     </div>
   </div>
 
   <div class="store-map">
     <iframe
-      src="https://www.google.com/maps?q=大阪市淀川区十三元今里二丁目8-4&amp;output=embed"
+      src="https://maps.google.com/maps?q=%E6%97%A5%E6%9C%AC%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B7%80%E5%B7%9D%E5%8C%BA%E5%8D%81%E4%B8%89%E5%85%83%E4%BB%8A%E9%87%8C2%E4%B8%81%E7%9B%AE8-4&amp;z=17&amp;output=embed"
       title="WAGEN和元麻辣湯 十三店の地図"
       width="100%"
       height="420"
@@ -58,10 +59,10 @@ subtitle: お近くのWaGenマーラータン店舗をお探しください。
 <div class="store-block">
   <div class="store-grid store-grid-single">
     <div class="store-card">
-      <h3>🇯🇵 豊中 — WAGEN和元麻辣湯 庄内店</h3>
+      <h3>🇯🇵 豊中 — <span translate="no" class="notranslate">WAGEN和元麻辣湯 庄内店</span></h3>
       <p class="store-meta"><strong class="label">内装工事中・開店準備中 — Coming Soon</strong><br>現在はまだ営業しておりません。</p>
       <p class="store-meta"><span class="label">住所:</span> 大阪府豊中市庄内東町4-2-28</p>
-      <p class="store-meta"><a href="https://www.google.com/maps?q=大阪府豊中市庄内東町4-2-28" target="_blank" rel="noopener noreferrer">Google マップで見る</a></p>
+      {% include store-actions.html address="大阪府豊中市庄内東町4-2-28" pending=true %}
     </div>
   </div>
 

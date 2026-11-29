@@ -3,21 +3,23 @@
 
   <div class="wrapper">
 
-    <h2 class="footer-heading"><img class="brand-word-img" src="{{ "/assets/img/wagen-logo-cream.png" | relative_url }}" alt="waGen"></h2>
+    <h2 class="footer-heading"><img class="brand-word-img" src="{{ "/assets/menu-20261129/logo.svg" | relative_url }}" alt="waGen"></h2>
 
     <div class="footer-col-wrapper">
       <div class="footer-col footer-col-1">
-        <span class="footer-col-label">{%- if page.lang == "ja" -%}ご来店{%- else -%}Visit{%- endif -%}</span>
+        <span class="footer-col-label">{%- if page.lang == "ja" -%}瓦屋町店へのご来店{%- else -%}Visit Kawarayamachi{%- endif -%}</span>
         <ul class="contact-list">
           {%- if page.lang == "ja" -%}
-          <li>〒558-0011<br>大阪府大阪市住吉区苅田5丁目9-3</li>
+          <li><span translate="no" class="notranslate">WAGEN和元麻辣湯 瓦屋町店</span><br>〒542-0066<br>大阪市中央区瓦屋町 3-8-8</li>
           {%- else -%}
-          <li>〒558-0011<br>5-chōme-9-3 Karita<br>Sumiyoshi Ward, Osaka, Japan</li>
+          <li><span translate="no" class="notranslate">WAGEN Malatang — Kawarayamachi</span><br>〒542-0066<br>3-8-8 Kawarayamachi<br>Chuo Ward, Osaka, Japan</li>
           {%- endif -%}
-          <li><a href="tel:+81667778283">06-7777-8283</a></li>
+          <li><a href="tel:+817020221618">070-2022-1618</a></li>
           {%- if site.email -%}
           <li><a class="u-email" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
           {%- endif -%}
+          <li class="footer-social"><a href="https://www.instagram.com/wagen_malatang/" target="_blank" rel="noopener noreferrer">Instagram · @wagen_malatang</a> {% include line-contact.html %}</li>
+          <li><a href="https://www.tiktok.com/@wagen_malatang" target="_blank" rel="noopener noreferrer">TikTok · @wagen_malatang</a></li>
         </ul>
       </div>
 

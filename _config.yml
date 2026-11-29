@@ -30,6 +30,7 @@ markdown: kramdown
 permalink: pretty
 
 exclude:
+  - AGENTS.md
   - Gemfile
   - Gemfile.lock
   - README.md

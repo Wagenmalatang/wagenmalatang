@@ -4,18 +4,23 @@ layout: default
 
 <div class="page-banner{% if page.menu_page %} menu-banner{% endif %}">
   <div class="wrapper">
+    <div class="page-banner-copy">
     {%- if page.eyebrow -%}<div class="page-eyebrow">{{ page.eyebrow }}</div>{%- endif -%}
     <h1 class="page-title">{{ page.title | escape }}</h1>
     {%- if page.subtitle -%}
       <p class="page-subtitle">{{ page.subtitle }}</p>
     {%- endif -%}
+    </div>
+    {% if page.menu_page %}
+    <a class="menu-cover" href="{{ page.url | append: 'menu-image/' | relative_url }}">
+      <img width="640" height="452" src="{{ '/assets/menu-20261129/five-flavors-preview.webp' | relative_url }}" alt="{% if page.lang == 'ja' %}五つの味のポスターを拡大{% else %}View the five-flavor poster (Japanese){% endif %}">
+    </a>
+    {% endif %}
   </div>
   {%- if page.banner_mascot -%}
   <img src="{{ page.banner_mascot | relative_url }}" alt="" class="page-banner-mascot" aria-hidden="true">
   {%- endif -%}
-  {% if page.menu_page %}
-  <svg class="menu-banner-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 12C200 12 250 60 480 60H960C1170 60 1250 12 1440 0V60H0Z"/></svg>
-  {% endif %}
+
 </div>
 
 <article class="post{% if page.menu_page %} menu-page{% endif %}">

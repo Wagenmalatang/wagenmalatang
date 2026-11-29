@@ -8,13 +8,7 @@
     {%- include header.html -%}
 
     <main class="page-content{% if page.menu_page %} menu-content{% endif %}" aria-label="{% if page.menu_page and page.lang == 'ja' %}コンテンツ{% else %}Content{% endif %}">
-      {% if page.menu_page %}
-        {{ content }}
-      {% else %}
-      <div class="wrapper">
-        {{ content }}
-      </div>
-      {% endif %}
+      {{ content }}
     </main>
 
     {%- include footer.html -%}

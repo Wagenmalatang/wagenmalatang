@@ -3,7 +3,8 @@ layout: default
 ---
 
 <div class="hero">
-  <div class="wrapper">
+  <div class="wrapper hero-layout{% if site.data.home_photo.confirmed %} with-photo{% endif %}">
+    <div class="hero-copy">
     {%- if page.eyebrow -%}<span class="hero-eyebrow">{{ page.eyebrow }}</span>{%- endif -%}
     {%- if page.slogan_jp -%}
     <p class="hero-slogan">
@@ -15,20 +16,25 @@ layout: default
     {%- if page.hero_subtitle -%}
       <p class="hero-subtitle">{{ page.hero_subtitle }}</p>
     {%- endif -%}
+    <p class="hero-address"><strong translate="no" class="notranslate">WAGEN和元麻辣湯 瓦屋町店</strong><br>{% if page.lang == 'ja' %}大阪市中央区瓦屋町 3-8-8{% else %}3-8-8 Kawarayamachi, Chuo Ward, Osaka{% endif %}</p>
     {%- if page.hero_actions -%}
     <div class="hero-actions">
       {%- for action in page.hero_actions -%}
-        <a class="btn {{ action.style | default: 'btn-primary' }}" href="{{ action.url | relative_url }}">{{ action.label }}</a>
+        <a class="btn {{ action.style | default: 'btn-primary' }}" href="{% if action.external %}{{ action.url | escape }}{% else %}{{ action.url | relative_url }}{% endif %}"{% if action.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ action.label }}</a>
       {%- endfor -%}
     </div>
     {%- endif -%}
+    </div>
+    {% if site.data.home_photo.confirmed %}
+    <figure class="hero-dish">
+      <img src="{{ site.data.home_photo.path | relative_url }}" alt="{% if page.lang == 'ja' %}{{ site.data.home_photo.alt_ja }}{% else %}{{ site.data.home_photo.alt_en }}{% endif %}" fetchpriority="high">
+      {% assign signature = site.data.products | where: 'id', 'S01' | first %}
+      <figcaption><svg class="dish-steam" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20c5-5-4-7 1-13"/><path d="M11 18c5-5-4-8 1-15"/><path d="M17 20c5-5-4-7 1-13"/></svg>{% if page.lang == 'ja' %}{{ signature.jp }}{% else %}{{ signature.en }}{% endif %}</figcaption>
+    </figure>
+    {% endif %}
   </div>
 
-  <img src="{{ "/assets/img/mascot/mascot-wave.png" | relative_url }}" alt="waGen mascot waving hello" class="hero-mascot">
 
-  <svg class="hero-wave" viewBox="0 0 1440 50" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,25 C60,13 120,13 180,25 C240,37 300,37 360,25 C420,13 480,13 540,25 C600,37 660,37 720,25 C780,13 840,13 900,25 C960,37 1020,37 1080,25 C1140,13 1200,13 1260,25 C1320,37 1380,37 1440,25 L1440,50 L0,50 Z"></path>
-  </svg>
 </div>
 
 <div class="wrapper">

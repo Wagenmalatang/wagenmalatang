@@ -1,0 +1,9 @@
+{% assign p = include.product %}
+<article class="dish-card" id="dish-{{ p.id }}">
+  <img src="{{ p.image | relative_url }}" loading="lazy" decoding="async" alt="{% if page.lang == 'ja' %}{{ p.alt_ja | escape }}{% else %}{{ p.en | escape }}{% endif %}">
+  <div class="dish-copy">
+    <h3>{% if page.lang == 'ja' %}{{ p.jp | escape }}{% else %}{{ p.en | escape }}{% endif %}</h3>
+    {% if p.price_jpy %}<p class="dish-price">{% if page.lang == 'ja' %}{{ p.price_jpy }}円{% if p.tax_included %}（税込）{% endif %}{% else %}¥{{ p.price_jpy }}{% if p.tax_included %} (incl. tax){% endif %}{% endif %}</p>{% endif %}
+    {% if p.description_ja != empty %}<p>{% if page.lang == 'ja' %}{{ p.description_ja }}{% if p.id == 'S04' %}具材はお好みでお選びください。{% endif %}{% else %}{{ p.description_en }}{% endif %}</p>{% endif %}
+  </div>
+</article>

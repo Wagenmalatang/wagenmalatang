@@ -1,0 +1,16 @@
+{% if page.lang == 'ja' %}{% assign menu_url = '/ja/menu/' %}{% else %}{% assign menu_url = '/menu/' %}{% endif %}
+<section class="section featured-dishes">
+  <h2 class="section-title">{% if page.lang == 'ja' %}一杯に添える、四川の一品{% else %}Sichuan dishes to share{% endif %}</h2>
+  <div class="dish-grid featured-grid">
+    {% assign recommendations = site.data.products | where: 'group', 'sichuan' %}
+    {% for dish in recommendations limit:2 %}{% include product-card.html product=dish %}{% endfor %}
+  </div>
+  <div class="download-links"><a href="{{ menu_url | relative_url }}#bowls">{% if page.lang == 'ja' %}五つの味から選ぶ{% else %}Explore the five bowl flavors{% endif %}</a>
+  <a download href="{{ '/assets/menu-20261129/menu-booklet.pdf' | relative_url }}">{% if page.lang == 'ja' %}メニュー冊子をダウンロード{% else %}Download the menu booklet{% endif %} · PDF · 74 MB</a></div>
+</section>
+<section class="section visit-layout">
+  <div><h2>{% if page.lang == 'ja' %}瓦屋町店で、自分好みの一杯を{% else %}Build your bowl at Kawarayamachi{% endif %}</h2>
+  <p>{% if page.lang == 'ja' %}具材選びから出来上がりまで、約26秒でご紹介します。{% else %}From the ingredient bar to the table in 26 seconds. Video in Japanese.{% endif %}</p>
+  <a href="{{ menu_url | relative_url }}#ordering">{% if page.lang == 'ja' %}ご注文の流れを見る{% else %}See how to order{% endif %}</a></div>
+  {% include visit-video.html clip="short" label="瓦屋町店での一杯" %}
+</section>
