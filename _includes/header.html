@@ -33,7 +33,7 @@
           {%- endfor -%}
           <span class="lang-switch">
             {%- if page.lang == "ja" -%}
-              <a class="lang-link" href="{{ page.lang_switch_url | default: "/" | relative_url }}">EN</a>
+              <a class="lang-link" href="{{ page.lang_switch_url | default: "/" | relative_url }}" lang="en" hreflang="en">EN</a>
               <span class="lang-sep">/</span>
               <span class="lang-current">日本語</span>
             {%- else -%}
