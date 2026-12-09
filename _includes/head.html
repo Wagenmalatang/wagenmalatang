@@ -9,7 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}?v=20261129-motion">
+  {% if site.data.campaign_announcement.title and page.layout != 'menu-image' %}
+  {% assign announcement = site.data.campaign_announcement %}
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Antique+Soft&amp;display=swap&amp;text={{ announcement.date_label | append: ' ' | append: announcement.title | url_encode }}" rel="stylesheet">
+  {% endif %}
+  <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}?v=20261209-campaign-mascot-tilt">
   {%- feed_meta -%}
   {%- if jekyll.environment == 'production' and site.google_analytics -%}
     {%- include google-analytics.html -%}

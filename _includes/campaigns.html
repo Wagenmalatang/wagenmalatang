@@ -10,7 +10,7 @@
   {% endif %}
   <div class="campaign-list">
     {% for campaign in site.data.campaigns %}
-    <article class="campaign-card" hidden data-campaign-start="{{ campaign.start_date }}T00:00:00+09:00" data-campaign-end="{{ campaign.end_date }}T23:59:59.999+09:00">
+    <article id="campaign-{{ forloop.index }}" class="campaign-card" hidden data-campaign-start="{{ campaign.start_date }}T00:00:00+09:00" data-campaign-end="{{ campaign.end_date }}T23:59:59.999+09:00">
       <h3>{% if page.lang == 'ja' %}{{ campaign.title_ja | escape }}{% else %}{{ campaign.title_en | escape }}{% endif %}</h3>
       <p><time datetime="{{ campaign.start_date }}">{{ campaign.start_date }}</time> – <time datetime="{{ campaign.end_date }}">{{ campaign.end_date }}</time> (JST)</p>
       <p>{% if page.lang == 'ja' %}{{ campaign.conditions_ja | escape | newline_to_br }}{% else %}{{ campaign.conditions_en | escape | newline_to_br }}{% endif %}</p>
@@ -37,4 +37,3 @@
   <a href="https://www.instagram.com/wagen_malatang/" target="_blank" rel="noopener noreferrer">Instagram · @wagen_malatang</a>
   {% include line-contact.html %}
 </section>
-<script src="{{ '/assets/js/campaigns.js' | relative_url }}" defer></script>

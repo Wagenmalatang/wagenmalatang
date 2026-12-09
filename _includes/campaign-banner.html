@@ -1,0 +1,47 @@
+{% if page.lang == 'ja' %}
+  {% assign campaign_home = '/ja/' %}
+  {% assign banner_label = 'キャンペーン・お知らせ' %}
+  {% assign details_label = '詳細を見る' %}
+  {% assign news_label = '最新のお知らせ' %}
+{% else %}
+  {% assign campaign_home = '/' %}
+  {% assign banner_label = 'Offers and announcements' %}
+  {% assign details_label = 'View offer' %}
+  {% assign news_label = 'Latest news' %}
+{% endif %}
+<aside class="campaign-banner" aria-label="{{ banner_label }}">
+  {% assign announcement = site.data.campaign_announcement %}
+  {% if announcement %}
+  <div class="wrapper campaign-banner-feature" lang="ja" hidden data-campaign-start="{{ announcement.show_from }}T00:00:00+09:00" data-campaign-end="{{ announcement.show_through }}T23:59:59.999+09:00">
+    <p class="campaign-banner-period">{{ announcement.date_label | escape }}</p>
+    <div class="campaign-banner-copy">
+      <p class="campaign-banner-heading">
+        <strong class="campaign-banner-title">{{ announcement.title | escape }}</strong>
+        <strong>{{ announcement.subtitle | escape }}</strong>
+      </p>
+      <ul class="campaign-banner-perks" role="list">
+        {% for offer in announcement.offers %}<li>{{ offer | escape }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="campaign-banner-cta">
+      <div class="campaign-banner-mascot">
+        <img src="{{ '/assets/img/mascot/mascot-wave.png' | relative_url }}" width="782" height="1353" loading="lazy" alt="">
+      </div>
+      <a class="campaign-banner-button" href="{{ announcement.url | escape }}" target="_blank" rel="noopener noreferrer">詳細を見る <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  {% endif %}
+  {% for campaign in site.data.campaigns %}
+  <a class="wrapper campaign-banner-link campaign-banner-offer" href="{% unless page.url == campaign_home %}{{ campaign_home | relative_url }}{% endunless %}#campaign-{{ forloop.index }}" hidden data-campaign-start="{{ campaign.start_date }}T00:00:00+09:00" data-campaign-end="{{ campaign.end_date }}T23:59:59.999+09:00">
+    <span class="campaign-banner-copy">
+      <strong>{% if page.lang == 'ja' %}{{ campaign.title_ja | escape }}{% else %}{{ campaign.title_en | escape }}{% endif %}</strong>
+      <span class="campaign-banner-dates"><time datetime="{{ campaign.start_date }}">{{ campaign.start_date | date: '%-m/%-d' }}</time>–<time datetime="{{ campaign.end_date }}">{{ campaign.end_date | date: '%-m/%-d' }}</time> (JST)</span>
+    </span>
+    <span class="campaign-banner-action">{{ details_label }} <span aria-hidden="true">→</span></span>
+  </a>
+  {% endfor %}
+  <a class="wrapper campaign-banner-link campaign-banner-fallback" href="https://www.instagram.com/wagen_malatang/" target="_blank" rel="noopener noreferrer">
+    <strong>{{ news_label }}</strong>
+    <span class="campaign-banner-action">Instagram <span aria-hidden="true">↗</span></span>
+  </a>
+</aside>

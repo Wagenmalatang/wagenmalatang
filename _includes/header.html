@@ -1,6 +1,8 @@
 <header class="site-header{% if page.menu_page %} menu-site-header{% endif %}" role="banner">
 
-  <div class="wrapper">
+  {% include campaign-banner.html %}
+
+  <div class="wrapper masthead-inner">
     {%- assign default_paths = site.pages | map: "path" -%}
     {%- if page.lang == "ja" -%}
       {%- assign page_paths = site.header_pages_ja | default: default_paths -%}
