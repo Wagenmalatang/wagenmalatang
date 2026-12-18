@@ -76,13 +76,16 @@ section[id], article[id] { scroll-margin-top: 1rem; }
 .campaign-banner-title { font-size: 1.25rem; }
 .campaign-banner-period {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   align-self: stretch;
+  padding: 0;
   padding-inline-end: clamp(10px, 2vw, 26px);
   border-inline-end: $campaign-divider;
   color: #632610;
   font-size: 1.4rem;
   font-weight: 700;
+  list-style: none;
   white-space: nowrap;
 }
 .campaign-banner-perks {
@@ -149,6 +152,7 @@ section[id], article[id] { scroll-margin-top: 1rem; }
     grid-template-rows: 1fr 1fr;
     column-gap: 10px;
   }
+  .campaign-banner-period, .campaign-banner-cta { translate: 0 8px; }
   .campaign-banner-period {
     grid-area: date;
     place-self: end center;
