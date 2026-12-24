@@ -15,6 +15,7 @@
   <div class="wrapper campaign-banner-feature" lang="ja" hidden data-campaign-start="{{ announcement.show_from }}T00:00:00+09:00" data-campaign-end="{{ announcement.show_through }}T23:59:59.999+09:00">
     <ul class="campaign-banner-period" role="list">
       {% for store_date in announcement.store_dates %}<li>{{ store_date | escape }}</li>{% endfor %}
+      {% if announcement.store_note %}<li class="campaign-banner-period-note">{{ announcement.store_note | escape }}</li>{% endif %}
     </ul>
     <div class="campaign-banner-copy">
       <p class="campaign-banner-heading">

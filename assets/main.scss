@@ -87,7 +87,9 @@ section[id], article[id] { scroll-margin-top: 1rem; }
   font-weight: 700;
   list-style: none;
   white-space: nowrap;
+  text-align: start;
 }
+.campaign-banner-period-note { font-size: .71em; }
 .campaign-banner-perks {
   display: flex;
   flex-wrap: wrap;
